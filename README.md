@@ -25,8 +25,9 @@ Link Guard makes web links in displayed email inactive until you approve their d
 
 ## Installation
 
-1. Download the XPI from the [latest release](https://github.com/marco-schm/thunderbird-link-guard/releases), or [build it](#development) from source.
-2. In Thunderbird, open **Add-ons and Themes**, choose **Install Add-on From File**, and select the XPI.
+Install Link Guard from **[addons.thunderbird.net](https://addons.thunderbird.net/thunderbird/addon/link-guard-for-thunderbird/)**, or open **Add-ons and Themes** in Thunderbird, search for **Link Guard** and add it. Thunderbird then keeps it up to date.
+
+You can also download the XPI from the [latest release](https://github.com/marco-schm/thunderbird-link-guard/releases/latest) and choose **Install Add-on From File** in **Add-ons and Themes**, or [build it](#development) from source.
 
 Thunderbird 151 or newer is required. Link Guard requests only `messagesModify`, `messagesRead`, `scripting` and `storage`, and no host permissions. It is developed and tested with Thunderbird 159 on macOS; other versions and platforms are untested.
 

@@ -28,9 +28,13 @@ websites or attachments. See [Security model](security.md#what-it-does-not-do).
 
 ### How do I update Link Guard?
 
-Install the newer XPI from the
+Thunderbird updates Link Guard from
+[addons.thunderbird.net](https://addons.thunderbird.net/thunderbird/addon/link-guard-for-thunderbird/)
+like your other add-ons, unless automatic add-on updates are turned off. To check by
+hand, open **Add-ons and Themes**, click the gear icon and choose
+**Check for Updates**. You can also install a newer XPI from the
 [releases page](https://github.com/marco-schm/thunderbird-link-guard/releases) the same
-way as the first one. Your settings are kept. Link Guard does not update itself.
+way as the first one. Your settings are kept either way.
 
 ### Which languages are supported?
 

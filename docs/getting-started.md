@@ -10,14 +10,23 @@
 
 ## Install
 
-1. Download the file `link-guard-<version>.xpi` from the
-   [latest release](https://github.com/marco-schm/thunderbird-link-guard/releases/latest).
-2. In Thunderbird, open **Add-ons and Themes** (menu **Tools**, or the ≡ menu).
-3. Click the gear icon and choose **Install Add-on From File…**, then select the XPI.
-4. Confirm the permission prompt.
+1. In Thunderbird, open **Add-ons and Themes** (menu **Tools**, or the ≡ menu).
+2. Search for **Link Guard** and add it. Its page on
+   [addons.thunderbird.net](https://addons.thunderbird.net/thunderbird/addon/link-guard-for-thunderbird/)
+   describes it in full.
+3. Confirm the permission prompt.
 
 Messages that are already open are protected right after installation; you do not
-need to restart Thunderbird.
+need to restart Thunderbird. Thunderbird keeps Link Guard up to date like your other
+add-ons.
+
+### Install from a file
+
+1. Download the file `link-guard-<version>.xpi` from the
+   [latest release](https://github.com/marco-schm/thunderbird-link-guard/releases/latest).
+2. In **Add-ons and Themes**, click the gear icon and choose
+   **Install Add-on From File…**, then select the XPI.
+3. Confirm the permission prompt.
 
 ### Check the download (optional)
 
