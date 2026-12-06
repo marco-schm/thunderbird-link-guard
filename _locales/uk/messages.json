@@ -739,5 +739,50 @@
         "content": "$1"
       }
     }
+  },
+  "warn_qrCode": {
+    "message": "QR-коди на зображеннях (приховані, доки їхню адресу не схвалено)"
+  },
+  "qrLinkText": {
+    "message": "(QR-код на зображенні)"
+  },
+  "qrHiddenInline": {
+    "message": "⚠ QR-код приховано, веде на $HOST$",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "qrDestinationInline": {
+    "message": "QR-код ↗ $HOST$",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "qrPaymentInline": {
+    "message": "QR-платіж одержувачу $NAME$, $IBAN$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "iban": {
+        "content": "$2"
+      }
+    }
+  },
+  "note_qrCode": {
+    "message": "Зчитано з QR-коду на зображенні. Зображення залишається прихованим, доки цю адресу не буде схвалено."
+  },
+  "qrRemoteUnchecked": {
+    "message": "Зображення, завантажені з інтернету, не перевірялися на QR-коди."
+  },
+  "qrUnchecked": {
+    "message": "Деякі зображення не вдалося перевірити на QR-коди."
+  },
+  "qrPlaceholder": {
+    "message": "QR-код приховав Link Guard"
   }
 }

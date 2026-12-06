@@ -11,8 +11,10 @@
 // instead of being let through unchecked.
 (function (root) {
   const regex = root.LinkGuardRegex || require("./safe-regex.js");
+  // "qrCode" is not a warning about a link: switched off, QR codes in images are neither
+  // read nor hidden.
   const BUILTIN = Object.freeze(["lookalike", "idn", "textMismatch", "credentials",
-    "ipAddress", "shortLink", "scriptInUrl", "redirect"]);
+    "ipAddress", "shortLink", "scriptInUrl", "redirect", "qrCode"]);
   const TARGETS = Object.freeze(["host", "url", "text"]);
   const MAX_OWN_RULES = 50;
   const MAX_LISTS = 10;

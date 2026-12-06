@@ -29,8 +29,11 @@ unknown destination:
   browser.
 - **It does not check the sender.** Sender identity, SPF, DKIM and DMARC are outside its
   scope.
-- **It does not inspect attachments, QR codes or text that only looks like a link.** An
-  address written as plain text or inside an image is not a link.
+- **It does not inspect attachments or text that only looks like a link.** An address
+  written as plain text or drawn into an image is not a link. QR codes are the exception:
+  Link Guard reads them in images that the message carries itself, but not in images
+  loaded from the internet, in CSS backgrounds or in attached documents such as PDFs. See
+  [QR codes in images](using-link-guard.md#qr-codes-in-images).
 
 ## How links are held
 

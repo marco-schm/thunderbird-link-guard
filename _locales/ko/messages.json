@@ -739,5 +739,50 @@
         "content": "$1"
       }
     }
+  },
+  "warn_qrCode": {
+    "message": "이미지 속 QR 코드 (목적지가 승인될 때까지 숨김)"
+  },
+  "qrLinkText": {
+    "message": "(이미지 속 QR 코드)"
+  },
+  "qrHiddenInline": {
+    "message": "⚠ QR 코드 숨김, 연결 대상: $HOST$",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "qrDestinationInline": {
+    "message": "QR 코드 ↗ $HOST$",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "qrPaymentInline": {
+    "message": "QR 결제: $NAME$, $IBAN$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "iban": {
+        "content": "$2"
+      }
+    }
+  },
+  "note_qrCode": {
+    "message": "이미지 속 QR 코드에서 읽었습니다. 이 목적지를 승인할 때까지 이미지는 숨겨집니다."
+  },
+  "qrRemoteUnchecked": {
+    "message": "인터넷에서 불러온 이미지는 QR 코드를 검사하지 않았습니다."
+  },
+  "qrUnchecked": {
+    "message": "일부 이미지는 QR 코드를 검사할 수 없었습니다."
+  },
+  "qrPlaceholder": {
+    "message": "Link Guard가 QR 코드를 숨겼습니다"
   }
 }

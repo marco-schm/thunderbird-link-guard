@@ -739,5 +739,50 @@
         "content": "$1"
       }
     }
+  },
+  "warn_qrCode": {
+    "message": "QR-koder i bilder (dolda tills deras mål är godkänt)"
+  },
+  "qrLinkText": {
+    "message": "(QR-kod i en bild)"
+  },
+  "qrHiddenInline": {
+    "message": "⚠ QR-kod dold, leder till $HOST$",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "qrDestinationInline": {
+    "message": "QR-kod ↗ $HOST$",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "qrPaymentInline": {
+    "message": "QR-betalning till $NAME$, $IBAN$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "iban": {
+        "content": "$2"
+      }
+    }
+  },
+  "note_qrCode": {
+    "message": "Läst från en QR-kod i en bild. Bilden förblir dold tills detta mål är godkänt."
+  },
+  "qrRemoteUnchecked": {
+    "message": "Bilder som lästs in från internet kontrollerades inte för QR-koder."
+  },
+  "qrUnchecked": {
+    "message": "Vissa bilder kunde inte kontrolleras för QR-koder."
+  },
+  "qrPlaceholder": {
+    "message": "QR-kod dold av Link Guard"
   }
 }

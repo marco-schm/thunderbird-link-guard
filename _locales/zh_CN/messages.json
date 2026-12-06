@@ -739,5 +739,50 @@
         "content": "$1"
       }
     }
+  },
+  "warn_qrCode": {
+    "message": "图片中的二维码（在其目标获得批准前隐藏）"
+  },
+  "qrLinkText": {
+    "message": "（图片中的二维码）"
+  },
+  "qrHiddenInline": {
+    "message": "⚠ 二维码已隐藏，指向 $HOST$",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "qrDestinationInline": {
+    "message": "二维码 ↗ $HOST$",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "qrPaymentInline": {
+    "message": "二维码付款：$NAME$，$IBAN$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "iban": {
+        "content": "$2"
+      }
+    }
+  },
+  "note_qrCode": {
+    "message": "从图片中的二维码读取。在批准此目标之前，图片将保持隐藏。"
+  },
+  "qrRemoteUnchecked": {
+    "message": "从互联网加载的图片未检查二维码。"
+  },
+  "qrUnchecked": {
+    "message": "部分图片无法检查二维码。"
+  },
+  "qrPlaceholder": {
+    "message": "二维码已被 Link Guard 隐藏"
   }
 }

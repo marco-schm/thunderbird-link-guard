@@ -739,5 +739,50 @@
         "content": "$1"
       }
     }
+  },
+  "warn_qrCode": {
+    "message": "圖片中的 QR 碼（在其目的地獲得核准前隱藏）"
+  },
+  "qrLinkText": {
+    "message": "（圖片中的 QR 碼）"
+  },
+  "qrHiddenInline": {
+    "message": "⚠ QR 碼已隱藏，指向 $HOST$",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "qrDestinationInline": {
+    "message": "QR 碼 ↗ $HOST$",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "qrPaymentInline": {
+    "message": "QR 碼付款：$NAME$，$IBAN$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "iban": {
+        "content": "$2"
+      }
+    }
+  },
+  "note_qrCode": {
+    "message": "從圖片中的 QR 碼讀取。在核准此目的地之前，圖片會保持隱藏。"
+  },
+  "qrRemoteUnchecked": {
+    "message": "從網際網路載入的圖片未檢查 QR 碼。"
+  },
+  "qrUnchecked": {
+    "message": "部分圖片無法檢查 QR 碼。"
+  },
+  "qrPlaceholder": {
+    "message": "QR 碼已由 Link Guard 隱藏"
   }
 }

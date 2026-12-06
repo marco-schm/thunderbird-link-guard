@@ -102,8 +102,11 @@ One switch per built-in warning, all on by default:
 - Public URL shortener
 - Script or HTML code in the link
 - Link redirects to a site you have not approved
+- QR codes in images (hidden until their destination is approved)
 
 Switching a warning off removes both the warning and the exact approval it requires.
+Switching off *QR codes in images* stops Link Guard from reading images at all: codes are
+neither listed nor hidden. See [QR codes in images](using-link-guard.md#qr-codes-in-images).
 *Domain check unavailable* cannot be switched off. See [Warnings](warnings.md).
 
 ### My warning rules

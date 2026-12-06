@@ -739,5 +739,50 @@
         "content": "$1"
       }
     }
+  },
+  "warn_qrCode": {
+    "message": "QR-коды на изображениях (скрыты, пока их адрес не разрешён)"
+  },
+  "qrLinkText": {
+    "message": "(QR-код на изображении)"
+  },
+  "qrHiddenInline": {
+    "message": "⚠ QR-код скрыт, ведёт на $HOST$",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "qrDestinationInline": {
+    "message": "QR-код ↗ $HOST$",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "qrPaymentInline": {
+    "message": "QR-платёж получателю $NAME$, $IBAN$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "iban": {
+        "content": "$2"
+      }
+    }
+  },
+  "note_qrCode": {
+    "message": "Считано с QR-кода на изображении. Изображение остаётся скрытым, пока этот адрес не будет разрешён."
+  },
+  "qrRemoteUnchecked": {
+    "message": "Изображения, загруженные из интернета, не проверялись на QR-коды."
+  },
+  "qrUnchecked": {
+    "message": "Некоторые изображения не удалось проверить на QR-коды."
+  },
+  "qrPlaceholder": {
+    "message": "QR-код скрыт Link Guard"
   }
 }

@@ -741,5 +741,50 @@ globalThis.LinkGuardEnglish = {
         "content": "$1"
       }
     }
+  },
+  "warn_qrCode": {
+    "message": "QR codes in images (hidden until their destination is approved)"
+  },
+  "qrLinkText": {
+    "message": "(QR code in an image)"
+  },
+  "qrHiddenInline": {
+    "message": "⚠ QR code hidden, leads to $HOST$",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "qrDestinationInline": {
+    "message": "QR code ↗ $HOST$",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "qrPaymentInline": {
+    "message": "QR payment to $NAME$, $IBAN$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "iban": {
+        "content": "$2"
+      }
+    }
+  },
+  "note_qrCode": {
+    "message": "Read from a QR code in an image. The image stays hidden until this destination is approved."
+  },
+  "qrRemoteUnchecked": {
+    "message": "Images loaded from the internet were not checked for QR codes."
+  },
+  "qrUnchecked": {
+    "message": "Some images could not be checked for QR codes."
+  },
+  "qrPlaceholder": {
+    "message": "QR code hidden by Link Guard"
   }
 };

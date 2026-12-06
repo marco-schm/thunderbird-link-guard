@@ -3,6 +3,8 @@
 (function () {
   const policy = globalThis.LinkGuardPolicy;
   const access = globalThis.LinkGuardAccess;
+  // Optional like the warning rules: without it, links are protected as before.
+  const qr = globalThis.LinkGuardQr;
   // Optional on purpose: if it ever failed to load, links stay protected without
   // custom rules instead of losing protection altogether.
   const warningRules = globalThis.LinkGuardWarnings;
@@ -238,10 +240,14 @@
   }
 
   function inspectAnchor(anchor, href, budget) {
-    const text = (anchor.textContent || "").slice(0, 1024);
     // The base URI is read per inspection: a message can carry a `<base href>` that
     // decides where a relative href or a bare fragment actually leads.
-    const base = document.baseURI;
+    return inspectTarget(href, (anchor.textContent || "").slice(0, 1024), document.baseURI, budget);
+  }
+
+  // Shared by links and by web addresses read from QR codes, which have no text and no
+  // base: a phone opens them as they are.
+  function inspectTarget(href, text, base, budget) {
     let inspection = policy.inspectLink(href, text, base);
     const bare = bareTextRisk(inspection, text);
     if (bare === "textMismatch" && !inspection.risks?.includes("textMismatch")) {
@@ -612,6 +618,7 @@
     for (const reason of risks || []) lines.push(riskLine(riskText(reason, false)));
     for (const note of notes || []) {
       if (note.startsWith("namedTarget:")) lines.push(noteLine(t("note_namedTarget", [note.slice(12), host])));
+      else if (note === "qrCode") lines.push(noteLine(t("note_qrCode")));
     }
     return lines;
   }
@@ -854,7 +861,7 @@
   }
 
   function renderPanel(groups, hardBlocks, linkRisks, totalWeb, pending, blocked, warnings, overflow,
-      linkNotes = new Map(), linkDetails = new Map()) {
+      linkNotes = new Map(), linkDetails = new Map(), footnotes = []) {
     if (!document.body) return;
     if (!state.enabled || (pending + blocked + warnings === 0 && !overflow)) {
       panelHost?.remove();
@@ -918,6 +925,7 @@
       body.append(block);
     }
     if (overflow) body.append(element("p", "lg-footnote", t("overflowNotice")));
+    for (const key of footnotes) body.append(element("p", "lg-footnote", t(key)));
     if (!stateReady || errorKey) body.append(element("p", "lg-error", t(errorKey || "stateUnavailable")));
     panel.replaceChildren(summary, body);
     if (focusKey) {
@@ -1012,6 +1020,138 @@
     inlineWarnings.set(anchor, marker);
   }
 
+  // ----- QR codes in images ----------------------------------------------------------
+  // An image the message carries (an inline part, an attachment shown below the message
+  // or a data: URL) is read once its pixels are loaded and decoded in the background. A
+  // code that leads to a website is listed like a link, and the image is replaced by a
+  // placeholder until every such destination in it is approved, so the code cannot be
+  // scanned with a phone first. Images Thunderbird loaded from the internet cannot be read
+  // without fetching them again, which would tell the sender the message was opened, so
+  // they are only noted as unchecked.
+  //
+  // The image stays visible while it is read, about a tenth of a second. Hiding every
+  // image until then would make each message flicker; an unreadable image stays visible.
+  const qrImages = new Map();
+  const hiddenImages = new WeakMap();
+  const qrLabels = new WeakMap();
+  const placeholders = new Set();
+  let qrRequests = 0;
+  let qrQueue = Promise.resolve();
+
+  function qrActive() {
+    return Boolean(qr) && !(stateReady && warningSettings.disabled.has("qrCode"));
+  }
+
+  function imageSource(img) {
+    return hiddenImages.get(img)?.source ?? (img.currentSrc || img.getAttribute("src") || "");
+  }
+
+  function readImage(img, source) {
+    const entry = { source, status: "pending", texts: [] };
+    qrImages.set(img, entry);
+    if (/^https?:/i.test(source)) {
+      entry.status = "remote";
+      return;
+    }
+    const size = qr.readSize(img.naturalWidth, img.naturalHeight);
+    if (!size) {
+      entry.status = "done";
+      return;
+    }
+    if (qrRequests >= qr.MAX_IMAGES) {
+      entry.status = "unchecked";
+      return;
+    }
+    qrRequests++;
+    let image;
+    try {
+      const canvas = document.createElement("canvas");
+      canvas.width = size.width;
+      canvas.height = size.height;
+      const context = canvas.getContext("2d", { willReadFrequently: true });
+      context.drawImage(img, 0, 0, size.width, size.height);
+      const pixels = context.getImageData(0, 0, size.width, size.height);
+      image = { width: pixels.width, height: pixels.height, data: pixels.data };
+    } catch {
+      entry.status = "unchecked";
+      return;
+    }
+    qrQueue = qrQueue.then(() => messenger.runtime.sendMessage({ type: "link-guard-qr", image }))
+      .then(texts => {
+        entry.texts = Array.isArray(texts) ? texts.filter(text => typeof text === "string") : [];
+        entry.status = "done";
+      }, () => { entry.status = "unchecked"; })
+      .finally(() => { if (qrImages.get(img) === entry) scheduleScan(); });
+  }
+
+  function escapeXml(text) {
+    return text.replace(/[&<>"']/g, character => `&#${character.charCodeAt(0)};`);
+  }
+
+  // Same size as the image, so the message keeps its layout.
+  function placeholder(width, height) {
+    const w = Math.max(width || 0, 60);
+    const h = Math.max(height || 0, 60);
+    const size = Math.max(9, Math.min(16, Math.round(Math.min(w, h) / 9)));
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">` +
+      `<rect x="1" y="1" width="${w - 2}" height="${h - 2}" rx="6" fill="#f4f4f5" stroke="#b91c1c" ` +
+      `stroke-width="2" stroke-dasharray="6 4"/><text x="50%" y="50%" fill="#b91c1c" ` +
+      `font-family="system-ui, sans-serif" font-size="${size}" font-weight="600" text-anchor="middle" ` +
+      `dominant-baseline="middle">${escapeXml(t("qrPlaceholder"))}</text></svg>`;
+    const url = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+    placeholders.add(url);
+    return url;
+  }
+
+  // Like a removed href: every source of the picture is taken away, also the <source>
+  // elements of a <picture>, which would otherwise win over the placeholder.
+  function hideImage(img) {
+    if (hiddenImages.has(img)) return;
+    const picture = img.parentElement?.localName === "picture" ? img.parentElement : null;
+    const sources = picture ? [...picture.querySelectorAll("source")] : [];
+    hiddenImages.set(img, { source: imageSource(img), src: img.getAttribute("src"),
+      srcset: img.getAttribute("srcset"), sources: sources.map(node => [node, node.getAttribute("srcset")]) });
+    for (const node of sources) node.removeAttribute("srcset");
+    img.removeAttribute("srcset");
+    img.setAttribute("src", placeholder(img.naturalWidth, img.naturalHeight));
+  }
+
+  function restoreImage(img) {
+    const hidden = hiddenImages.get(img);
+    if (!hidden) return;
+    hiddenImages.delete(img);
+    const put = (node, name, value) => value === null ? node.removeAttribute(name) : node.setAttribute(name, value);
+    for (const [node, srcset] of hidden.sources) put(node, "srcset", srcset);
+    put(img, "srcset", hidden.srcset);
+    put(img, "src", hidden.src);
+  }
+
+  function markImage(img, text, risky) {
+    const existing = qrLabels.get(img);
+    if (!text) {
+      existing?.remove();
+      qrLabels.delete(img);
+      return;
+    }
+    const content = existing && labelTexts.get(existing);
+    const className = risky ? "link-guard-inline-warning" : "link-guard-inline-destination";
+    if (existing?.isConnected && content && existing.className === className) {
+      if (content.textContent !== text) content.textContent = text;
+      return;
+    }
+    existing?.remove();
+    const marker = createLabel(risky, text);
+    img.after(marker);
+    qrLabels.set(img, marker);
+  }
+
+  function releaseImages() {
+    for (const img of qrImages.keys()) {
+      restoreImage(img);
+      markImage(img, "");
+    }
+  }
+
   function lookUpRoots(hosts) {
     if (!hosts.length) return Promise.resolve();
     return messenger.runtime.sendMessage({ type: "link-guard-roots", hosts }).then(pairs => {
@@ -1055,12 +1195,19 @@
         originalHrefs.delete(anchor);
       }
     }
+    for (const img of qrImages.keys()) {
+      if (!img.isConnected) {
+        markImage(img, "");
+        qrImages.delete(img);
+      }
+    }
     if (stateReady && !state.enabled) {
       for (const anchor of trackedAnchors) {
         markInline(anchor, null, []);
         const original = originalHrefs.get(anchor);
         if (original !== undefined) restoreHref(anchor, original.value);
       }
+      releaseImages();
       renderPanel(new Map(), new Map(), new Map(), 0, 0, 0, 0, false);
       sendToolbar(0, 0, 0, false);
       return;
@@ -1072,11 +1219,13 @@
     const linkDetails = new Map();
     const scopes = linkScopes();
     const anchors = [];
+    const images = [];
     for (const scope of scopes) {
       hideLinkElements(scope);
       for (const element of scope.querySelectorAll(CANDIDATES)) {
         if (isLinkCandidate(element)) anchors.push(element);
       }
+      for (const img of scope.querySelectorAll("img")) images.push(img);
     }
     const base = document.baseURI;
     let totalWeb = 0;
@@ -1150,9 +1299,92 @@
         else pending++;
       }
     }
+    const footnotes = new Set();
+    if (qrActive()) {
+      for (const img of images) {
+        const source = imageSource(img);
+        let entry = qrImages.get(img);
+        if (!entry || entry.source !== source) {
+          // Pixels can be read once the image has loaded; its load event scans again. A
+          // restored image may still report the placeholder until its own source loads.
+          if (!source || placeholders.has(source) || !img.complete || !img.naturalWidth) continue;
+          readImage(img, source);
+          entry = qrImages.get(img);
+        }
+        if (entry.status === "remote") {
+          if (img.naturalWidth) footnotes.add("qrRemoteUnchecked");
+          continue;
+        }
+        if (entry.status === "unchecked") footnotes.add("qrUnchecked");
+        if (entry.status !== "done" || !entry.texts.length) continue;
+        let hide = false;
+        let risky = false;
+        const closed = [];
+        const open = [];
+        const payments = [];
+        for (const text of entry.texts) {
+          const code = qr.classify(text);
+          if (code.kind === "payment") {
+            payments.push(t("qrPaymentInline", [code.name, code.iban]) + (code.amount ? ` · ${code.amount}` : ""));
+            continue;
+          }
+          if (code.kind !== "web") continue;
+          const inspection = inspectTarget(code.url, "", "", budget);
+          if (inspection.kind === "skip") continue;
+          if (inspection.kind !== "web") {
+            hide = risky = true;
+            blocked++;
+            const key = `${inspection.reason}|${inspection.host}`;
+            hardBlocks.set(key, (hardBlocks.get(key) || 0) + 1);
+            continue;
+          }
+          for (const host of inspection.hosts) {
+            if (!policy.isIpAddress(host) && !analyzedHosts.has(host)) unknown.add(host);
+          }
+          const approved = isAllowed(inspection);
+          const warning = inspection.hosts.map(warningFor).find(value => value && value.kind !== "none");
+          totalWeb++;
+          if (!registrableRoots.has(inspection.host) && !policy.isIpAddress(inspection.host)) {
+            unknownRoots.add(inspection.host);
+          }
+          const details = linkDetails.get(inspection.host) || [];
+          if (details.length < MAX_DETAILS_PER_HOST) {
+            details.push({ anchor: img, text: t("qrLinkText"), url: code.url.slice(0, 2048) });
+            linkDetails.set(inspection.host, details);
+          }
+          if (warning || inspection.risks?.length) {
+            warnings++;
+            risky = true;
+          }
+          for (const host of inspection.hosts) groups.set(host, (groups.get(host) || 0) + 1);
+          if (inspection.risks?.length) {
+            for (const host of inspection.hosts) {
+              const risks = linkRisks.get(host) || new Set();
+              for (const risk of inspection.risks) risks.add(risk);
+              linkRisks.set(host, risks);
+            }
+          }
+          const notes = linkNotes.get(inspection.host) || new Set();
+          for (const note of ["qrCode", ...(inspection.notes || [])]) notes.add(note);
+          linkNotes.set(inspection.host, notes);
+          if (approved) open.push(inspection.host);
+          else {
+            hide = true;
+            closed.push(inspection.host);
+            if (inspection.hosts.some(host => statusFor(host) === "blocked")) blocked++;
+            else pending++;
+          }
+        }
+        if (hide) hideImage(img);
+        else restoreImage(img);
+        const label = closed.length ? t("qrHiddenInline", [closed.join(", ")]) :
+          open.length && state.showDestinations !== false ? t("qrDestinationInline", [open.join(", ")]) : "";
+        markImage(img, [label, ...payments].filter(Boolean).join(" · "), hide || risky);
+      }
+    } else releaseImages();
     const overflow = inspected > MAX_LISTED_LINKS;
     renderPanel(groups, hardBlocks, linkRisks, totalWeb, pending, blocked, warnings, overflow, linkNotes,
-      linkDetails);
+      linkDetails, [...footnotes]);
     sendToolbar(pending, blocked, warnings, overflow);
     for (const host of destinationsToAnalyze) {
       if (!analyzedHosts.has(host)) unknown.add(host);
@@ -1203,6 +1435,11 @@
     });
     // Shadow trees found by the first scan are observed from the next one on.
     observer.observe(document.body, OBSERVE);
+    // Images are read for QR codes once loaded. Load events do not bubble, so they are
+    // caught on the way down.
+    document.addEventListener("load", event => {
+      if (event.target?.localName === "img" && !hiddenImages.has(event.target)) scheduleScan();
+    }, true);
     loadState();
   }
 
