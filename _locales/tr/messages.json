@@ -739,5 +739,50 @@
         "content": "$1"
       }
     }
+  },
+  "warn_qrCode": {
+    "message": "Resimlerdeki QR kodları (hedefleri onaylanana kadar gizli)"
+  },
+  "qrLinkText": {
+    "message": "(resimde QR kodu)"
+  },
+  "qrHiddenInline": {
+    "message": "⚠ QR kodu gizlendi, $HOST$ adresine gider",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "qrDestinationInline": {
+    "message": "QR kodu ↗ $HOST$",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "qrPaymentInline": {
+    "message": "QR ödemesi: $NAME$, $IBAN$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "iban": {
+        "content": "$2"
+      }
+    }
+  },
+  "note_qrCode": {
+    "message": "Bir resimdeki QR kodundan okundu. Bu hedef onaylanana kadar resim gizli kalır."
+  },
+  "qrRemoteUnchecked": {
+    "message": "İnternetten yüklenen resimler QR kodları için denetlenmedi."
+  },
+  "qrUnchecked": {
+    "message": "Bazı resimler QR kodları için denetlenemedi."
+  },
+  "qrPlaceholder": {
+    "message": "QR kodu Link Guard tarafından gizlendi"
   }
 }

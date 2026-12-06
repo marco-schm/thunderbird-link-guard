@@ -21,6 +21,9 @@ and sends no mail content or link targets anywhere.
   misleading link text, credentials in the URL, IP addresses, public URL shorteners,
   script code in the link and redirects to sites you have not approved get prominent
   warnings and need a deliberate approval of the exact host.
+- **Hides QR codes that lead to unapproved sites.** QR codes in images that the message
+  carries itself are read locally. Until you approve where a code leads, its image is
+  replaced by a placeholder, so you cannot scan it with your phone by accident.
 - **Lets you decide at the right scope.** Approve or block one exact host
   (`login.example.org`) or a whole registrable domain with all its subdomains
   (`*.example.org`).

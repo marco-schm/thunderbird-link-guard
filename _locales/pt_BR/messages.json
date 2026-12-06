@@ -739,5 +739,50 @@
         "content": "$1"
       }
     }
+  },
+  "warn_qrCode": {
+    "message": "Códigos QR em imagens (ocultos até que o destino seja aprovado)"
+  },
+  "qrLinkText": {
+    "message": "(código QR em uma imagem)"
+  },
+  "qrHiddenInline": {
+    "message": "⚠ Código QR oculto, leva a $HOST$",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "qrDestinationInline": {
+    "message": "Código QR ↗ $HOST$",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "qrPaymentInline": {
+    "message": "Pagamento QR para $NAME$, $IBAN$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "iban": {
+        "content": "$2"
+      }
+    }
+  },
+  "note_qrCode": {
+    "message": "Lido de um código QR em uma imagem. A imagem fica oculta até que este destino seja aprovado."
+  },
+  "qrRemoteUnchecked": {
+    "message": "As imagens carregadas da internet não foram verificadas quanto a códigos QR."
+  },
+  "qrUnchecked": {
+    "message": "Não foi possível verificar algumas imagens quanto a códigos QR."
+  },
+  "qrPlaceholder": {
+    "message": "Código QR ocultado pelo Link Guard"
   }
 }

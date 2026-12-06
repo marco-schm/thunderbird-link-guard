@@ -124,6 +124,40 @@ A message cannot hide, shrink, fade or rewrite these labels with its own styles.
 Links in image maps, SVG graphics and mathematical formulas get no label; they are
 listed in the notice like every other link.
 
+## QR codes in images
+
+A QR code in an email is a link you cannot hover over: your phone opens it, outside
+Thunderbird and outside Link Guard. Link Guard therefore reads QR codes in the message's
+images and treats each web address in them like a link.
+
+- A code that leads to a website appears in the notice under its host, as
+  *(QR code in an image)*, with the note *Read from a QR code in an image*. It gets the
+  same warnings as a link and follows the same approvals and blocks.
+- Until every web destination in the code is approved, the image is replaced by a
+  placeholder that reads *QR code hidden by Link Guard*, with the red label
+  **⚠ QR code hidden, leads to *host*** below it. Approving the host, for this message
+  or permanently, brings the image back.
+- A code for an approved host stays visible with a grey label **QR code ↗ *host***, unless
+  **Show link destinations** is switched off.
+- A SEPA payment code (GiroCode) is not hidden. Its label shows the recipient, IBAN and
+  amount, for example **QR payment to Example GmbH, DE02 1203 0000 0000 2020 51 · EUR 12.34**,
+  so you can compare them with the invoice before your banking app does the rest.
+- Other contents, such as plain text, phone numbers or Wi-Fi settings, are ignored.
+
+Link Guard reads images that the message carries itself: embedded images, image
+attachments that Thunderbird shows below the message, and images written into the
+message as `data:` addresses. It reads up to 20 images per message and up to 4 codes per
+image. An image stays visible for about a tenth of a second while it is read.
+
+Images that Thunderbird loads from the internet are **not** read: fetching them again
+would tell the sender that you opened the message. When such an image is shown and the
+notice is open for other links, it adds *Images loaded from the internet were not checked
+for QR codes.* Thunderbird
+blocks remote content by default, so this only happens for senders you allowed it for.
+
+You can switch QR reading off with *QR codes in images* in
+[Settings](settings.md#built-in-warnings).
+
 ## Clicking a link
 
 - An **approved** link opens as usual, in your default browser.
@@ -160,6 +194,8 @@ Link Guard handles every element that Thunderbird itself opens as a web link:
 - links inside shadow trees, open or closed.
 
 HTML `<link>` elements, which a message could style into a clickable box, are hidden.
+Web addresses in QR codes are covered as described in
+[QR codes in images](#qr-codes-in-images).
 
 Each destination is taken as Thunderbird resolves it. A `<base href>` in the message is
 honoured, so a link written as `#top` or with an empty target is treated as a web link

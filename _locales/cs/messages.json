@@ -739,5 +739,50 @@
         "content": "$1"
       }
     }
+  },
+  "warn_qrCode": {
+    "message": "QR kódy v obrázcích (skryté, dokud není jejich cíl schválen)"
+  },
+  "qrLinkText": {
+    "message": "(QR kód v obrázku)"
+  },
+  "qrHiddenInline": {
+    "message": "⚠ QR kód skryt, vede na $HOST$",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "qrDestinationInline": {
+    "message": "QR kód ↗ $HOST$",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "qrPaymentInline": {
+    "message": "QR platba pro $NAME$, $IBAN$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "iban": {
+        "content": "$2"
+      }
+    }
+  },
+  "note_qrCode": {
+    "message": "Načteno z QR kódu v obrázku. Obrázek zůstane skrytý, dokud nebude tento cíl schválen."
+  },
+  "qrRemoteUnchecked": {
+    "message": "Obrázky načtené z internetu nebyly zkontrolovány na QR kódy."
+  },
+  "qrUnchecked": {
+    "message": "Některé obrázky nebylo možné zkontrolovat na QR kódy."
+  },
+  "qrPlaceholder": {
+    "message": "QR kód skryl Link Guard"
   }
 }

@@ -119,6 +119,14 @@ you trust, so a lasting approval of the host is deliberately not enough. See
 The lookalike check compares links with domains you have approved. With no approvals
 yet, there is nothing to compare against. See [Warnings](warnings.md#lookalike-domain).
 
+### Why is an image in my email replaced by "QR code hidden by Link Guard"?
+
+The image contains a QR code that leads to a website you have not approved. A phone
+camera would open it without any check, so Link Guard holds the image back until you
+approve the destination in the notice, where it is listed as *(QR code in an image)*.
+Approve the host and the image comes back. See
+[QR codes in images](using-link-guard.md#qr-codes-in-images).
+
 ## Layout
 
 ### The labels next to links break the layout of some newsletters. Can I turn them off?

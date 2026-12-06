@@ -17,8 +17,15 @@ system, and the observed versus expected result when you can do so safely.
 
 Link Guard is a warning aid, not a malware scanner or a guarantee that an
 approved site is trustworthy. It inspects displayed mail locally and never
-contacts link targets during analysis. A message can contain malicious QR
-codes, attachments, or links hidden behind a trusted site's redirector.
+contacts link targets during analysis. It reads QR codes in images that a
+message carries itself and holds back the image until a web destination in it
+is approved; QR codes in remote images, CSS backgrounds or attached documents,
+malicious attachments, and links hidden behind a trusted site's redirector
+remain outside its checks. The QR decoder (zxing-wasm, see vendor/README.md)
+is third-party WebAssembly that parses attacker-supplied pixels. It runs in
+the background page with an extension CSP that allows WebAssembly compilation
+but no other script source, receives only a bounded RGBA buffer, and its
+output is classified as untrusted text.
 Approving a hostname permits all eligible HTTP(S) URLs on that exact hostname,
 so a compromised or multi-tenant site remains a risk. Sender identity is
 outside the current scope.

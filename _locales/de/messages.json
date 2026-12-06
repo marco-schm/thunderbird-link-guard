@@ -739,5 +739,50 @@
         "content": "$1"
       }
     }
+  },
+  "warn_qrCode": {
+    "message": "QR-Codes in Bildern (verdeckt, bis ihr Ziel freigegeben ist)"
+  },
+  "qrLinkText": {
+    "message": "(QR-Code in einem Bild)"
+  },
+  "qrHiddenInline": {
+    "message": "⚠ QR-Code verdeckt, führt zu $HOST$",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "qrDestinationInline": {
+    "message": "QR-Code ↗ $HOST$",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "qrPaymentInline": {
+    "message": "QR-Zahlung an $NAME$, $IBAN$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "iban": {
+        "content": "$2"
+      }
+    }
+  },
+  "note_qrCode": {
+    "message": "Aus einem QR-Code in einem Bild gelesen. Das Bild bleibt verdeckt, bis dieses Ziel freigegeben ist."
+  },
+  "qrRemoteUnchecked": {
+    "message": "Aus dem Internet geladene Bilder wurden nicht auf QR-Codes geprüft."
+  },
+  "qrUnchecked": {
+    "message": "Einige Bilder konnten nicht auf QR-Codes geprüft werden."
+  },
+  "qrPlaceholder": {
+    "message": "QR-Code von Link Guard verdeckt"
   }
 }

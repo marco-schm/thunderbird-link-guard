@@ -739,5 +739,50 @@
         "content": "$1"
       }
     }
+  },
+  "warn_qrCode": {
+    "message": "QR-kódok képekben (rejtve, amíg a céljukat jóvá nem hagyják)"
+  },
+  "qrLinkText": {
+    "message": "(QR-kód egy képen)"
+  },
+  "qrHiddenInline": {
+    "message": "⚠ QR-kód elrejtve, ide vezet: $HOST$",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "qrDestinationInline": {
+    "message": "QR-kód ↗ $HOST$",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "qrPaymentInline": {
+    "message": "QR-fizetés, kedvezményezett: $NAME$, $IBAN$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "iban": {
+        "content": "$2"
+      }
+    }
+  },
+  "note_qrCode": {
+    "message": "Egy kép QR-kódjából olvasva. A kép rejtve marad, amíg ezt a célt jóvá nem hagyják."
+  },
+  "qrRemoteUnchecked": {
+    "message": "Az internetről betöltött képeken nem történt QR-kód-ellenőrzés."
+  },
+  "qrUnchecked": {
+    "message": "Néhány képet nem sikerült QR-kódokra ellenőrizni."
+  },
+  "qrPlaceholder": {
+    "message": "A QR-kódot a Link Guard elrejtette"
   }
 }

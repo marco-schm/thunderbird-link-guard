@@ -18,6 +18,7 @@ Link Guard makes web links in displayed email inactive until you approve their d
 - **Per-host approval.** Allow or block an exact host, or a whole registrable domain (`*.example.org`, which includes `example.org`). `login.example.org` and `example.org` are separate decisions.
 - **Temporary or permanent.** A temporary approval applies to the current message only. Permanent rules are editable in Settings.
 - **Phishing signals.** Prominent warnings for lookalike and internationalized domains, URL credentials, IP addresses, misleading link text, script code in the link, redirects to unapproved sites, and public URL shorteners. Links with descriptive text also show their real host; this label can be switched off in Settings if it disturbs a message's layout.
+- **QR codes in images.** QR codes in images that a message carries itself are read locally. A code that leads to a website is listed in the notice like a link, and its image is replaced by a placeholder until you approve the destination, so it cannot be scanned with a phone first. SEPA payment codes show their recipient and IBAN next to the image.
 - **Safer defaults.** Shorteners can only be approved for one message, and shared-content hosts such as `docs.google.com` are excluded from broad domain approvals.
 - **Configurable warnings.** Switch built-in warnings off, or add your own as regular expressions for the host, URL or link text, also from imported warning lists. See [Warnings](#warnings).
 - **Allowlists and blocklists.** Import hosts from a JSON file or an HTTPS URL. Remote blocklists can update themselves daily within strict limits. See [Lists](#lists).
@@ -34,6 +35,8 @@ Thunderbird 151 or newer is required. Link Guard requests only `messagesModify`,
 ## How it works
 
 Link Guard removes the `href` of unapproved links and intercepts clicks on them. It covers every element Thunderbird itself opens as a link: HTML anchors and image maps, SVG anchors, MathML elements with an `href`, and links inside shadow trees. HTML `<link>` elements, which a message could style into a clickable box, are hidden. Each destination is taken as Thunderbird resolves it, including a `<base href>` in the message, so a `#fragment` or empty `href` that a base points at the web is treated as a web link. It checks up to 500 links per message; further links stay inactive. `mailto:`, `tel:`, `cid:` and fragments within the message are not subject to host approval. The notice disappears once every web link is approved and has no warning.
+
+QR codes are read from images the message carries itself: embedded parts, attached images that Thunderbird shows below the message, and `data:` images. The decoder is [zxing-wasm](vendor/README.md#bundled-qr-code-reader), bundled as WebAssembly and run in Link Guard's background process; nothing is uploaded. Link Guard reads up to 20 images per message, scaled to at most 2048 pixels on their longer side, and up to 4 codes per image. A code with a web address, including a bare host such as `example.org/login` that phone cameras also open, is checked like a link: it is listed in the notice under its host, gets the same warnings and follows the same approvals and blocks. Until every web destination in it is approved, the image is replaced by a placeholder and labelled **⚠ QR code hidden, leads to *host***; approving the host brings the image back. Images that Thunderbird loaded from the internet are not read, because fetching them again would tell the sender that the message was opened. QR reading can be switched off in Settings.
 
 Rules are evaluated in this order:
 
@@ -119,9 +122,9 @@ Patterns never run on the JavaScript regular-expression engine. Link Guard compi
 
 ## Security
 
-Link Guard is a warning aid, not a malware scanner. An approved host may still serve harmful content or redirect elsewhere, and QR codes, attachments and image-only links are outside its checks. Thunderbird cannot enforce the final destination of a link opened in an external browser.
+Link Guard is a warning aid, not a malware scanner. An approved host may still serve harmful content or redirect elsewhere, and attachments, image-only links and QR codes in images loaded from the internet are outside its checks. Thunderbird cannot enforce the final destination of a link opened in an external browser.
 
-Imported lists are treated as untrusted input: schema-validated, size-bounded, disabled until reviewed, and, for blocklists, able only to remove access, never to grant it. The full threat model is in [SECURITY.md](SECURITY.md), with background in the [redirect research](REDIRECT-RESEARCH.md), the [research on code and destinations in links](URL-CONTENT-RESEARCH.md) and [Safari notes](SAFARI-REDIRECTS.md). Please report vulnerabilities privately as described there.
+Imported lists are treated as untrusted input: schema-validated, size-bounded, disabled until reviewed, and, for blocklists, able only to remove access, never to grant it. The full threat model is in [SECURITY.md](SECURITY.md), with background in the [redirect research](REDIRECT-RESEARCH.md), the [research on code and destinations in links](URL-CONTENT-RESEARCH.md), the [QR code research](QR-RESEARCH.md) and [Safari notes](SAFARI-REDIRECTS.md). Please report vulnerabilities privately as described there.
 
 ## Development
 

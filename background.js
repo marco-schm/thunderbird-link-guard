@@ -289,6 +289,40 @@ async function setDecision(host, decision, scope = "exact") {
   return readState();
 }
 
+// QR codes in message images. The page reads the pixels of images the message carries and
+// sends them here, where the bundled ZXing-C++ build decodes them. Its WebAssembly module
+// is loaded from the add-on itself, never from the network, and compiled on first use.
+// Requests are handled one at a time to bound memory.
+const qr = globalThis.LinkGuardQr;
+let qrModule = null;
+let qrQueue = Promise.resolve();
+
+function qrReader() {
+  if (!qrModule) {
+    qrModule = globalThis.ZXingWASM.prepareZXingModule({
+      overrides: { locateFile: (path, prefix) => path.endsWith(".wasm") ?
+        messenger.runtime.getURL("vendor/zxing/zxing_reader.wasm") : prefix + path },
+      fireImmediately: true
+    });
+    qrModule.catch(() => { qrModule = null; });
+  }
+  return qrModule;
+}
+
+function decodeQr(image) {
+  if (!qr.validPixels(image)) return Promise.reject(new Error("invalid image"));
+  const result = qrQueue.then(async () => {
+    await qrReader();
+    const pixels = new ImageData(image.data, image.width, image.height);
+    return qr.cleanResults(await globalThis.ZXingWASM.readBarcodes(pixels, {
+      formats: ["QRCode"], tryHarder: true, tryRotate: true, tryInvert: true,
+      maxNumberOfSymbols: qr.MAX_CODES
+    }));
+  });
+  qrQueue = result.catch(() => {});
+  return result;
+}
+
 // Enabled remote blocklists with automatic updates are re-fetched about daily. An update
 // replaces only the host entries of a list that is still a blocklist from the same
 // source; it never enables a list and never touches allowlists. Anything that fails or
@@ -361,7 +395,7 @@ async function protectOpenMessages() {
       await messenger.scripting.insertCSS({ target, files: ["display.css"] });
       await messenger.scripting.executeScript({ target,
         files: ["english.js", "locale.js", "policy.js", "access.js", "safe-regex.js", "warning-rules.js",
-          "panel-style.js", "display.js"] });
+          "panel-style.js", "qr.js", "display.js"] });
     } catch (error) {
       console.error("Link Guard could not protect an already open message", error);
     }
@@ -414,6 +448,7 @@ messenger.runtime.onMessage.addListener((message, sender) => {
     updateQueue = result.catch(() => {});
     return result;
   }
+  if (message?.type === "link-guard-qr") return decodeQr(message.image);
   if (message?.type === "link-guard-status") return updateToolbar(message, sender.tab.id);
   if (message?.type === "link-guard-open-settings") return messenger.runtime.openOptionsPage();
 });

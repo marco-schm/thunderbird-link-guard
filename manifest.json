@@ -15,13 +15,16 @@
     "64": "icons/link-guard.svg"
   },
   "permissions": ["messagesModify", "messagesRead", "scripting", "storage"],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; upgrade-insecure-requests"
+  },
   "background": {
     "scripts": ["english.js", "locale.js", "policy.js", "import-list.js", "safe-regex.js", "warning-rules.js",
-      "domain-scope.js", "background.js"]
+      "domain-scope.js", "qr.js", "vendor/zxing/zxing-reader.js", "background.js"]
   },
   "message_display_scripts": [{
     "js": ["english.js", "locale.js", "policy.js", "access.js", "safe-regex.js", "warning-rules.js",
-      "panel-style.js", "display.js"],
+      "panel-style.js", "qr.js", "display.js"],
     "css": ["display.css"],
     "run_at": "document_start"
   }],

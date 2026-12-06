@@ -739,5 +739,50 @@
         "content": "$1"
       }
     }
+  },
+  "warn_qrCode": {
+    "message": "QR-koder i billeder (skjult, indtil deres destination er godkendt)"
+  },
+  "qrLinkText": {
+    "message": "(QR-kode i et billede)"
+  },
+  "qrHiddenInline": {
+    "message": "⚠ QR-kode skjult, fører til $HOST$",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "qrDestinationInline": {
+    "message": "QR-kode ↗ $HOST$",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "qrPaymentInline": {
+    "message": "QR-betaling til $NAME$, $IBAN$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "iban": {
+        "content": "$2"
+      }
+    }
+  },
+  "note_qrCode": {
+    "message": "Læst fra en QR-kode i et billede. Billedet forbliver skjult, indtil denne destination er godkendt."
+  },
+  "qrRemoteUnchecked": {
+    "message": "Billeder indlæst fra internettet blev ikke kontrolleret for QR-koder."
+  },
+  "qrUnchecked": {
+    "message": "Nogle billeder kunne ikke kontrolleres for QR-koder."
+  },
+  "qrPlaceholder": {
+    "message": "QR-kode skjult af Link Guard"
   }
 }

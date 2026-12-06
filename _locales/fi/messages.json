@@ -739,5 +739,50 @@
         "content": "$1"
       }
     }
+  },
+  "warn_qrCode": {
+    "message": "Kuvien QR-koodit (piilotettu, kunnes niiden kohde on hyväksytty)"
+  },
+  "qrLinkText": {
+    "message": "(QR-koodi kuvassa)"
+  },
+  "qrHiddenInline": {
+    "message": "⚠ QR-koodi piilotettu, johtaa kohteeseen $HOST$",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "qrDestinationInline": {
+    "message": "QR-koodi ↗ $HOST$",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "qrPaymentInline": {
+    "message": "QR-maksu saajalle $NAME$, $IBAN$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "iban": {
+        "content": "$2"
+      }
+    }
+  },
+  "note_qrCode": {
+    "message": "Luettu kuvan QR-koodista. Kuva pysyy piilossa, kunnes tämä kohde on hyväksytty."
+  },
+  "qrRemoteUnchecked": {
+    "message": "Internetistä ladattuja kuvia ei tarkistettu QR-koodien varalta."
+  },
+  "qrUnchecked": {
+    "message": "Joitakin kuvia ei voitu tarkistaa QR-koodien varalta."
+  },
+  "qrPlaceholder": {
+    "message": "Link Guard piilotti QR-koodin"
   }
 }

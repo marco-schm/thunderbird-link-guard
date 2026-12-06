@@ -739,5 +739,50 @@
         "content": "$1"
       }
     }
+  },
+  "warn_qrCode": {
+    "message": "画像内の QR コード (行き先が許可されるまで非表示)"
+  },
+  "qrLinkText": {
+    "message": "(画像内の QR コード)"
+  },
+  "qrHiddenInline": {
+    "message": "⚠ QR コードを非表示、行き先: $HOST$",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "qrDestinationInline": {
+    "message": "QR コード ↗ $HOST$",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "qrPaymentInline": {
+    "message": "QR 支払い: $NAME$、$IBAN$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      },
+      "iban": {
+        "content": "$2"
+      }
+    }
+  },
+  "note_qrCode": {
+    "message": "画像内の QR コードから読み取りました。この行き先を許可するまで画像は非表示のままです。"
+  },
+  "qrRemoteUnchecked": {
+    "message": "インターネットから読み込まれた画像は QR コードを確認していません。"
+  },
+  "qrUnchecked": {
+    "message": "一部の画像は QR コードを確認できませんでした。"
+  },
+  "qrPlaceholder": {
+    "message": "Link Guard が QR コードを非表示にしました"
   }
 }

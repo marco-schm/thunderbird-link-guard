@@ -1,5 +1,20 @@
 # Changelog
 
+## Unreleased
+
+- **QR codes in images.** Link Guard reads QR codes in images that a message carries
+  itself: embedded images, image attachments shown below the message and `data:` images.
+  A code that leads to a website is listed in the notice like a link, as
+  *(QR code in an image)*, with the same warnings, approvals and blocks. Until its
+  destination is approved, the image is replaced by a placeholder and labelled
+  **⚠ QR code hidden, leads to *host***, so it cannot be scanned with a phone first.
+  SEPA payment codes (GiroCode) stay visible and show recipient, IBAN and amount. Images
+  loaded from the internet are not read, because that would tell the sender the message
+  was opened; the notice mentions them when it is shown. The setting *QR codes in images* switches it off.
+- Bundles the QR reader zxing-wasm 3.1.8 (MIT, based on ZXing-C++ under Apache 2.0) as
+  WebAssembly. The add-on's content security policy now allows WebAssembly compilation
+  (`'wasm-unsafe-eval'`) and nothing else. Link Guard still requests no new permissions.
+
 ## 0.14.3 — 2026-11-20
 
 - Corrected machine-translated strings in Spanish, French, Italian and Brazilian
